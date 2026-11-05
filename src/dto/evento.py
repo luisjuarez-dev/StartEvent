@@ -21,6 +21,7 @@ class MostrarEventoDto:
     nombre: str
     edicion: int
     ruta_logotipo: str
+    id_evento_academico: int
 
 
 @dataclass

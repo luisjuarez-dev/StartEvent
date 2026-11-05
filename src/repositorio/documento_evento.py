@@ -30,8 +30,8 @@ class DocumentoEventoRepositorio(DocumentoEventoRepositorioI):
 
         """
         stmt = select(DocumentoEvento).where(
-            DocumentoEvento.id_evento_academico == id_evento_academico
-            and DocumentoEvento.tipo_documento == tipo
-            and DocumentoEvento.subtipo_documento == subtipo
+            DocumentoEvento.id_evento_academico == id_evento_academico,
+            DocumentoEvento.tipo_documento == tipo.name,
+            DocumentoEvento.subtipo_documento == subtipo.name,
         )
         return list(db.session.scalars(stmt).all())

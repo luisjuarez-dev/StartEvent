@@ -41,7 +41,7 @@ class EventosServicio:
             los eventos del usuario
 
         """
-        lista_comites = self._repositorio_comite_evento.select_by_id_persona(
+        lista_comites = self._repositorio_comite_evento.select_by_id_persona_comites_unicos(
             dto.id_usuario
         )
         dtos = []
@@ -57,6 +57,7 @@ class EventosServicio:
                 nombre=comite.evento_academico.nombre,
                 edicion=comite.evento_academico.edicion,
                 ruta_logotipo=documento_evento[0].ruta_archivo,
+                id_evento_academico=comite.id_evento_academico,
             )
             dtos.append(dto_salida)
         return dtos

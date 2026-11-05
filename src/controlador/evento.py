@@ -47,14 +47,17 @@ class EventosControlador:
 
         """
         eventos = self._buscar_todos_eventos()
-        usuario = MostrarInformacionUsuarioDto(
+        dto_usuario = MostrarInformacionUsuarioDto(
             nombre_completo=current_user.nombres,
             es_administrador=current_user.es_administrador,
             ruta_foto_perfil=current_user.ruta_foto_perfil,
+            apellido_paterno=current_user.apellido_paterno,
+            apellido_materno=current_user.apellido_materno,
             roles=[],
         )
+        print(eventos)
         return render_template(
-            "eventos.html", lista_eventos=eventos, usuario=usuario
+            "eventos.html", lista_eventos=eventos, usuario=dto_usuario
         )
 
     def renderizar_modal_evento(self) -> str:

@@ -115,6 +115,8 @@ class ComiteEventoRepositorioI(RepositorioBase[ComiteEvento, int], ABC):
         """
 
 
+
+
 class DocumentoEventoRepositorioI(RepositorioBase[DocumentoEvento, int], ABC):
     """Interfaz de repositorio para el modelo de DocumentoEvento."""
 

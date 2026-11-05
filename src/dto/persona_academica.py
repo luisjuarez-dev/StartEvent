@@ -24,3 +24,5 @@ class MostrarInformacionUsuarioDto:
     ruta_foto_perfil: str
     roles: list[str]
     es_administrador: bool
+    apellido_paterno: str
+    apellido_materno: str

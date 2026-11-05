@@ -49,7 +49,7 @@ def definir_current_user(_: dict, jwt_data: dict) -> "PersonaAcademica | None": 
     return db.session.execute(
         text(
             "SELECT id_persona_academica, nombres, es_administrador, "
-            "ruta_foto_perfil FROM persona_academica WHERE "
+            "ruta_foto_perfil, apellido_paterno, apellido_materno FROM persona_academica WHERE "
             "id_persona_academica = :id"
         ),
         {"id": identidad},
