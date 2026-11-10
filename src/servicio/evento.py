@@ -41,11 +41,13 @@ class EventosServicio:
             los eventos del usuario
 
         """
-        lista_comites = self._repositorio_comite_evento.select_by_id_persona_comites_unicos(
-            dto.id_usuario
+        comites = (
+            self._repositorio_comite_evento.select_comites_unicos_persona(
+                dto.id_usuario
+            )
         )
         dtos = []
-        for comite in lista_comites:
+        for comite in comites:
             documento_evento = (
                 self._repositorio_documento_evento.select_by_edicion_y_subtipo(
                     comite.id_evento_academico,

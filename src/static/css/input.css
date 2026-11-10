@@ -55,6 +55,9 @@
   p, span, label {
     @apply text-base font-stretch-semi-expanded;
   }
+  small{
+    @apply text-sm font-roboto-serif;
+  }
   /*
   button {
     @apply transition duration-300 active:scale-95;
@@ -66,9 +69,7 @@
   hr {
     @apply w-11/12 mx-auto my-5 border-borde-gris/80;
   }
-  a {
-    @apply text-primario hover:text-link hover:underline;
-  }
+ 
 }
 
 @utility txt {
@@ -86,6 +87,7 @@
 @utility subtitulo {
   @apply font-roboto-serif text-2xl font-semibold font-stretch-semi-condensed;
 }
+
 
 
 @layer components {
@@ -202,6 +204,8 @@
   @apply w-5 h-5 accent-blue-600;
 }
 
+
+
 @layer components {
   .progress {
     @apply w-full bg-gray-200 rounded-full h-2.5 overflow-hidden;
@@ -210,3 +214,5 @@
     @apply bg-blue-600 h-full rounded-full transition-all duration-300;
   }
 }
+
+

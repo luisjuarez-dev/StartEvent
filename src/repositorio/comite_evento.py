@@ -1,6 +1,6 @@
 """Implementación del repositorio para la entidad de ComiteEvento."""
 
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 
 from src.inicializacion.extenciones import db
 from src.interfaces.repositorio import ComiteEventoRepositorioI
@@ -28,12 +28,26 @@ class ComiteEventoRepositorio(ComiteEventoRepositorioI):
         )  # .options(joinedload(ComiteEvento.evento_academico))
         return list(db.session.scalars(stmt).all())
 
-    def select_by_id_persona_comites_unicos(self, id_persona: int) -> list[ComiteEvento]:
+    def select_comites_unicos_persona(
+        self, id_persona: int
+    ) -> list[ComiteEvento]:
+        """Devuelve comites unicos donde participa una persona.
+
+        Args:
+            id_persona (int): Identificador de la persona académica.
+
+        Returns:
+            list[ComiteEvento]: La lista de todos los comités en los que
+            ha participado la persona sin repetir el mismo evento académico.
+
+        """
         subq = (
             select(func.min(ComiteEvento.id_comite_evento))
             .where(ComiteEvento.id_persona_academica == id_persona)
             .group_by(ComiteEvento.id_evento_academico)
             .scalar_subquery()
         )
-        stmt = select(ComiteEvento).where(ComiteEvento.id_comite_evento.in_(subq))
+        stmt = select(ComiteEvento).where(
+            ComiteEvento.id_comite_evento.in_(subq)
+        )
         return db.session.execute(stmt).scalars().all()

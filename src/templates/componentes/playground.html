@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import 'botones.html' as b %}
+{% import 'tarjetas.html' as t %}
 {% from 'form_inputs.html' import input_texto, input_fecha, input_color, input_checkbox, input_combobox, tab, input_archivo %}
 {% set titulo = "Demo Componentes" %}
 {% block body %}
@@ -56,46 +57,58 @@
       </div>
       <hr>
       {{ tab() }}
-      <section>
-        <fieldset class="rounded-md border border-borde-gris/50 p-2 w-fit h-fit">
-          <legend class="mx-3">Dia preferencial</legend>
-          {{ input_checkbox(label="26-Sep") }}
-          {{ input_checkbox(label="27-Sep") }}
-          {{ input_checkbox(label="28-Sep") }}
-          {{ input_checkbox(label="29-Sep") }}
-        </fieldset>
-        <label for="ice-cream-choice">
-          <p>Choose a flavor:</p>
-          <input class="border border-borde-gris" list="ice-cream-flavors" />
-          <datalist id="ice-cream-flavors">
-            <option value="Chocolate"></option>
-            <option value="Coconut"></option>
-            <option value="Mint"></option>
-            <option value="Strawberry"></option>
-            <option value="Vanilla"></option>
-          </datalist>
-        </label>
-        <dl>
-          Estados de actividades
-          <dt>Aceptada</dt>
-          <dd>
-            Un organizador aceptó la activididad dentro del simposio
-          </dd>
-          <dt>Cancelada</dt>
-          <dd>
-            Por algún motivo como que el ponente no puede asistir el dia de la actividad, se canceló la actividad y no será presentada
-          </dd>
-        </dl>
-        <details>
-          <summary>Menú escondido</summary>
-          <p>Aquí escondes secretos</p>
-          {{ input_texto(placeholder="Ingresa un texto") }}
-        </details>
-        <p class="text-xl">
-          La notación <ruby>Ruby<rt>de asia</rt></ruby> se usa para denotar significado
-        </p>
-        <p>H<sub>2</sub>0</p>
-        <p>x<sup>2</sup></p>
+    </section>
+    <section>
+      <fieldset class="rounded-md border border-borde-gris/50 p-2 w-fit h-fit">
+        <legend class="mx-3">Dia preferencial</legend>
+        {{ input_checkbox(label="26-Sep") }}
+        {{ input_checkbox(label="27-Sep") }}
+        {{ input_checkbox(label="28-Sep") }}
+        {{ input_checkbox(label="29-Sep") }}
+      </fieldset>
+      <label for="ice-cream-choice">
+        <p>Choose a flavor:</p>
+        <input class="border border-borde-gris" list="ice-cream-flavors" />
+        <datalist id="ice-cream-flavors">
+          <option value="Chocolate"></option>
+          <option value="Coconut"></option>
+          <option value="Mint"></option>
+          <option value="Strawberry"></option>
+          <option value="Vanilla"></option>
+        </datalist>
+      </label>
+      <dl>
+        Estados de actividades
+        <dt>Aceptada</dt>
+        <dd>
+          Un organizador aceptó la activididad dentro del simposio
+        </dd>
+        <dt>Cancelada</dt>
+        <dd>
+          Por algún motivo como que el ponente no puede asistir el dia de la actividad, se canceló la actividad y no será presentada
+        </dd>
+      </dl>
+      <details>
+        <summary>Menú escondido</summary>
+        <p>Aquí escondes secretos</p>
+        {{ input_texto(placeholder="Ingresa un texto") }}
+      </details>
+      <p class="text-xl">
+        La notación <ruby>Ruby<rt>de asia</rt></ruby> se usa para denotar significado
+      </p>
+      <p>H<sub>2</sub>0</p>
+      <p>x<sup>2</sup></p>
+      <section class="max-w-7xl mx-auto px-4">
+        <h1>Tarjetas</h1>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center list-none p-2 m-2">
+          <li>
+            {{ t.tarjeta(tipo="eventos", subtipo="nuevo", href="#", ruta_imagen="img/startevent/crear_evento.png", edicion="", nombre="", titulo="") }}
+          </li>
+          <li>
+            {{ t.tarjeta(tipo="eventos", subtipo="existente", href="#", ruta_imagen="img/startevent/crear_evento.png", edicion="1", nombre="Simposio de ingenieria", titulo="") }}
+          </li>
+          <li>{{ t.tarjeta(tipo="actividad", titulo="Edificaciones Inteligentes: Integración de Energías Renovables") }}</li>
+        </ul>
       </section>
     </section>
   </main>

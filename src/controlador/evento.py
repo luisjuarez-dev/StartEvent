@@ -55,7 +55,6 @@ class EventosControlador:
             apellido_materno=current_user.apellido_materno,
             roles=[],
         )
-        print(eventos)
         return render_template(
             "eventos.html", lista_eventos=eventos, usuario=dto_usuario
         )

@@ -27,7 +27,7 @@
       <div class="flex flex-col justify-center items-center max-w-md gap-2 bg-black/20 backdrop-blur-sm rounded-2xl p-8 shadow-sm shadow-borde-gris">
         <img src="{{ url_for('static', filename='img/startevent/ajoloteLogin.png') }}"
              alt="Iniciar sesión"
-             class="w-xs h-auto">
+             class="w-xl h-xl">
         <h2>Iniciar sesión</h2>
         <form hx-post="{{ url_for('startevent.autenticacion.iniciar_sesion') }}"
               hx-target="#div-notificacion"
@@ -37,7 +37,8 @@
           <br>
           {{ boton(texto="Iniciar Sesión", tipo="submit", tam="lg") }}
           <div class="text-center">
-            <a href="#" class="text-sm">¿Olvidaste tu contraseña?</a>
+            <a href="#"
+               class="text-sm text-primario hover:text-link hover:underline">¿Olvidaste tu contraseña?</a>
           </div>
         </form>
       </div>

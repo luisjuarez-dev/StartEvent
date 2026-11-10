@@ -1,28 +1,38 @@
-{% import "componentes/tarjetas.html" as tarjetas %}
 {% extends "layout_vertical.html" %}
+{% import "componentes/tarjetas.html" as t %}
 {% block main %}
-  <h1>Eventos</h1>
-  <!-- Grid de tarjetas: 3 columnas, separación 48px, centrado -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center px-4 max-w-7xl mx-auto">
-    {% if usuario.es_administrador %}
-      {{ tarjetas.tarjeta_evento_nuevo() }}
-    {% endif %}
-    {% for evento in lista_eventos %}
-      {{ tarjetas.tarjeta_evento(evento) }}
-    {% endfor %}
-    {% if lista_eventos|length == 0 %}
-      <div class="col-span-full text-center py-12">
-        <p class="text-gray-500 text-lg">No hay eventos disponibles</p>
-        <p class="text-gray-400">¡Crea tu primer evento usando el botón "Nuevo evento"!</p>
-      </div>
-    {% endif %}
-  </div>
+  <section class="max-w-7xl mx-auto px-4">
+    <h1>Eventos</h1>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center list-none p-2 m-2">
+      {% if usuario.es_administrador %}
+        <li>
+          {{ t.tarjeta(tipo="eventos", subtipo="nuevo", href="#", ruta_imagen="img/startevent/crear_evento.png", edicion="", nombre="", titulo="") }}
+        </li>
+      {% endif %}
+      {% for evento in lista_eventos %}
+        <li>
+          {{ t.tarjeta(tipo="eventos", subtipo="existente", href="#", ruta_imagen=evento.ruta_logotipo, edicion=evento.edicion, nombre=evento.nombre) }}
+        </li>
+      {% endfor %}
+      {% if lista_eventos|length == 0 %}
+        {% if usuario.es_administrador %}
+          <li class="col-span-full text-center text-gray-500">
+            <p>Aún no hay eventos. Crea el primero con la tarjeta de arriba.</p>
+          </li>
+        {% else %}
+          <li class="col-span-full flex min-h-[50vh] items-center justify-center">
+            <p class="text-gray-500 text-lg">No hay eventos disponibles</p>
+          </li>
+        {% endif %}
+      {% endif %}
+    </ul>
+  </section>
   <!-- Imagen de fondo centrada -->
   <figure aria-hidden="true"
           class="fixed inset-0 -z-10 flex items-center justify-center opacity-10 pointer-events-none">
-    <img src="https://aspirantes-posgrado.uacm.edu.mx/public/img/chikauak.png"
+    <img src="{{ url_for('static', filename='img/uacm/LogoUACM_SA.png') }}"
          alt=""
-         class="object-cover w-xl h-xl"
+         class="object-cover w-4xl h-4xl"
          loading="lazy">
   </figure>
 {% endblock main %}
