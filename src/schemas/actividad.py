@@ -10,7 +10,7 @@ Note:
 from sqlalchemy import ForeignKey, SmallInteger, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.enums import CarrerasUACM, EstadoActividad
+from src.enums import CarrerasUACM, EstadoActividad, TipoActividad
 from src.inicializacion.extenciones import db
 
 
@@ -62,6 +62,7 @@ class Actividad(db.Model):
     id_evento_academico: Mapped[int] = mapped_column(
         ForeignKey("evento_academico.id_evento_academico", ondelete="CASCADE")
     )
+    tipo_actividad: Mapped[TipoActividad]
     titulo: Mapped[str] = mapped_column(String(200))
     descripcion: Mapped[str] = mapped_column(String(1500))
     carrera_asociada: Mapped[CarrerasUACM | None]
@@ -71,6 +72,12 @@ class Actividad(db.Model):
         String(255), nullable=True
     )
     token: Mapped[str] = mapped_column(String(64), nullable=True)
+    cupo_maximo: Mapped[int | None] = mapped_column(
+        SmallInteger, nullable=True
+    )
+    referencias: Mapped[str | None] = mapped_column(
+        String(5000), nullable=True
+    )
 
     # Relaciones
     evento_academico: Mapped["EventoAcademico"] = relationship(  # pyright: ignore[reportUndefinedVariable]
@@ -108,13 +115,6 @@ class Actividad(db.Model):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
-    convocatorias_actividad: Mapped[list["ConvocatoriaActividad"]] = (  # pyright: ignore[reportUndefinedVariable]
-        relationship(
-            back_populates="actividad",
-            cascade="all, delete-orphan",
-            passive_deletes=True,
-        )
-    )
     fechas_preferenciales: Mapped[list["FechaPreferencial"]] = relationship(  # pyright: ignore[reportUndefinedVariable]
         back_populates="actividad",
         cascade="all, delete-orphan",
@@ -126,7 +126,4 @@ class Actividad(db.Model):
             cascade="all, delete-orphan",
             passive_deletes=True,
         )
-    )
-    propiedades_actividad: Mapped["PropiedadesActividad"] = relationship(  # pyright: ignore[reportUndefinedVariable]
-        back_populates="actividad"
     )
