@@ -40,7 +40,7 @@ class SubtipoDocumento(enum.Enum):
     CONSTANCIA_ORGANIZADOR = "Constancia_Organizador"
     # TipoDocumento.DOCUMENTO_PONENTE
     CARTA_PRESENTACION = "Carta_Presentacion"
-    # TipoDocumento.DOCUMENTO_ACTIVIDAD
+    # TipoDocumento.DOCUMENTO_PONENTE_ACTIVIDAD
     CONSTANCIA_EXPOSITOR = "Constancia_Expositor"
     CONSTANCIA_ASISTENTE = "Constancia_Asistente"
     ACUSE_RECIBIDO = "Acuse_Recibido"
@@ -48,6 +48,9 @@ class SubtipoDocumento(enum.Enum):
     NOTIFICACION_RECHAZO = "Notificacion_Rechazo"
     NOTIFICACION_CALENDARIZACION = "Notificacion_Calendarizacion"
     CONFIRMACION_CALENDARIZACION = "Confirmacion_Calendarizacion"
+    # TipoDocumento.DOCUMENTO_ACTIVIDAD
+    DOCUMENTACION="Documentacion"
+    # CARTEL_PROMOCIONAL="Cartel_Promocional"
 
 
 class TipoDocumento(enum.Enum):
@@ -59,6 +62,7 @@ class TipoDocumento(enum.Enum):
     DOCUMENTO_PLANTEL = "Documento_Plantel"
     DOCUMENTO_ORGANIZADOR = "Documento_Organizador"
     DOCUMENTO_PONENTE = "Documento_Ponente"
+    DOCUMENTO_PONENTE_ACTIVIDAD = "Documento_Ponente_Actividad"
     DOCUMENTO_ACTIVIDAD = "Documento_Actividad"
 
 
