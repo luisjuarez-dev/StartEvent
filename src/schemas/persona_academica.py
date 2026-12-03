@@ -108,11 +108,7 @@ class PersonaAcademica(db.Model):
     )
     cubiculo: Mapped[str | None] = mapped_column(String(10), nullable=True)
     ruta_foto_perfil: Mapped[str] = mapped_column(String(200), nullable=True)
-
     nivel_estudios: Mapped[NivelEstudios | None]
-    discapacidad: Mapped[str | None] = mapped_column(
-        String(200), nullable=True
-    )
 
     # Relaciones
     telefonos_persona: Mapped[list["TelefonoPersona"]] = relationship(  # pyright: ignore[reportUndefinedVariable]

@@ -67,3 +67,6 @@ class BiografiaPonente(db.Model):
     evento_academico: Mapped["EventoAcademico"] = relationship(  # pyright: ignore[reportUndefinedVariable]
         back_populates="biografias_ponente",
     )
+    discapacidad: Mapped[str | None] = mapped_column(
+        String(200), nullable=True
+    )
