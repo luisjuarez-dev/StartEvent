@@ -13,7 +13,7 @@ from src.inicializacion.extenciones import db
 
 
 class TemaEvento(db.Model):
-    """Modelo que representa un tema asociado a un evento académico.
+    """Schema de un tema asociado a un evento académico.
 
     Cada evento académico puede tener múltiples temas, y cada tema
     pertenece a un único evento. La relación es de uno a muchos
@@ -22,8 +22,9 @@ class TemaEvento(db.Model):
 
     Attributes:
         id_tema_evento (int): Clave primaria.
-        id_evento_academico (int): FK al evento académico.
+        id_evento_academico (int): FK que referencia el evento académico
         tema (str): Nombre del tema (máx. 50 caracteres).
+
         evento_academico (EventoAcademico): Evento propietario.
 
     """

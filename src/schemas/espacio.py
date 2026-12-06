@@ -14,7 +14,7 @@ from src.inicializacion.extenciones import db
 
 
 class Espacio(db.Model):
-    """Modelo que representa un espacio físico dentro de un plantel.
+    """Schema de un espacio físico dentro de un plantel.
 
     Cada espacio pertenece a un único plantel y puede estar asociado
     a múltiples fechas y horarios de actividad. La  relacion es de
@@ -25,10 +25,17 @@ class Espacio(db.Model):
 
     Attributes:
         id_espacio (int): Clave primaria.
-        id_plantel (str): Clave foránea que referencia al
-            plantel al que pertenece.
-        ubicacion (str): Ubicación del espacio (máx. 50 caracteres).
-        es_principal (bool): Indica si el espacio es principal.
+        id_plantel (str): FK del plantel donde está el espacio
+        ubicacion (str): Nombre del espacio o ubicación descriptiva y breve de
+            donde se encuentra (máx. 50 caracteres).
+        es_principal (bool): Indica si el espacio forma parte de la agenda de
+            actividades principal del plantel
+
+        plantel (Plantel): Plantel al que pertenece el espacio.
+        fechas_espacio (list[FechaEspacio]): Fechas de disponibilidad del
+            espacio.
+        horarios_actividad (list[HorarioActividad]): Horarios de actividades
+            programadas dentro del espacio.
 
     """
 
@@ -43,7 +50,6 @@ class Espacio(db.Model):
 
     # Relaciones
     plantel: Mapped["Plantel"] = relationship(back_populates="espacios")  # pyright: ignore[reportUndefinedVariable]
-
     fechas_espacio: Mapped[list["FechaEspacio"]] = relationship(  # pyright: ignore[reportUndefinedVariable]
         back_populates="espacio",
         cascade="all, delete-orphan",

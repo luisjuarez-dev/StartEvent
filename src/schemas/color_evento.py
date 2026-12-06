@@ -15,7 +15,7 @@ from src.inicializacion.extenciones import db
 
 
 class ColorEvento(db.Model):
-    """Modelo que representa un color asociado a un evento académico.
+    """Schema de un color de la paleta de colores de un evento académico.
 
     Cada evento académico puede tener múltiples colores, y cada color
     puede estar asociado a un único evento académico.
@@ -25,12 +25,14 @@ class ColorEvento(db.Model):
 
     Attributes:
         id_color_evento (int): Clave primaria.
-        id_evento_academico (int): Clave foránea que referencia al
-            evento académico al que pertenece.
-        tipo_color (TipoColor): Tipo de color.
-        codigo_hexadecimal (str): Código hexadecimal del color.
-        evento_academico(EventoAcademico): Relación con el evento académico
-            al que pertenece.
+        id_evento_academico (int): FK que referencia al evento académico al que
+            pertenece
+        tipo_color (TipoColor): Identifica el uso del color dependiendo de si
+            es el color es principal o no para su uso
+        codigo_hexadecimal (str): Código hexadecimal del color. Incluye los
+            valores de alpha u opacidad
+
+        evento_academico(EventoAcademico): El evento académico al que pertenece
 
     """
 

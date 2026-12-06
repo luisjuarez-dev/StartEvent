@@ -14,8 +14,10 @@ from src.inicializacion.extenciones import db
 
 
 class Participante(db.Model):
-    """Modelo que representa un participante en una actividad académica.
+    """Schema que relaciona las personas con las actividades que participaron.
 
+    Lleva el registro de las personas a las que se les da constancia de 
+    participación.
     Cada actividad académica puede tener múltiples participantes, y
     cada participante
     pertenece a una única actividad. La relación es de uno a muchos
@@ -24,11 +26,12 @@ class Participante(db.Model):
 
     Attributes:
         id_participante (int): Clave primaria.
-        id_actividad (int): FK a la actividad académica.
-        id_persona_academica (int): FK a la persona académica.
-        tipo_participante (TipoParticipante): Tipo de participación
-            del participante.
-        actividad (Actividad): Actividad propietaria.
+        id_actividad (int): FK a la actividad
+        id_persona_academica (int): FK a la persona académica
+        tipo_participante (TipoParticipante): Rol con el que la persona
+            participó en la actividad
+
+        actividad (Actividad): Actividad asociada
         persona_academica (PersonaAcademica): Persona académica asociada.
 
     """

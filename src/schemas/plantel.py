@@ -13,7 +13,7 @@ from src.inicializacion.extenciones import db
 
 
 class Plantel(db.Model):
-    """Modelo que representa un plantel académico.
+    """Schema de un plantel de la UACM.
 
     Cada plantel puede tener múltiples documentos, comités,
     actividades compartidas, autoridades, espacios, agendas
@@ -23,9 +23,11 @@ class Plantel(db.Model):
 
     Attributes:
         abreviatura (str): Abreviatura del plantel, clave primaria.
-            nombre (str): Nombre completo del plantel.
-        correo_contacto (str): Correo electrónico de contacto del plantel.
+        nombre (str): Nombre completo del plantel.
+        correo_contacto (str): Correo electrónico para contactar con el comité
+            organizador del plantel
         direccion (str): Dirección física del plantel
+
         documentos_evento (list[DocumentoEvento]): Documentos asociados
             al plantel.
         comites_evento (list[ComiteEvento]): Comités asociados al plantel.

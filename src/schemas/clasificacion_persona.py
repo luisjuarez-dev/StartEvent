@@ -15,7 +15,7 @@ from src.inicializacion.extenciones import db
 
 
 class ClasificacionPersona(db.Model):
-    """Modelo que representa la clasificación de una persona académica.
+    """Schema que distingue entre todos los tipos de personas almacenadas.
 
     Cada persona académica puede tener múltiples clasificaciones, y cada
     clasificación pertenece a una única persona académica. La relación
@@ -25,10 +25,12 @@ class ClasificacionPersona(db.Model):
 
     Attributes:
         id_clasificacion_persona (int): Clave primaria.
-        id_persona_academica (int): FK a la persona académica.
-        tipo_persona (TipoPersona): Tipo de la persona.
-        subtipo_persona (SubtipoPersona): Subtipo de la persona.
-        persona_academica (PersonaAcademica): Persona académica propietaria.
+        id_persona_academica (int): FK de la persona académica asociada
+        tipo_persona (TipoPersona): Clasificación general del tipo de persona
+            académica
+        subtipo_persona (SubtipoPersona): Tipo específico de persona académica
+
+        persona_academica (PersonaAcademica): Persona académica asociada
 
     """
 

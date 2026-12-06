@@ -17,9 +17,9 @@ from src.inicializacion.extenciones import db
 
 
 class Autoridad(db.Model):
-    """Modelo que representa la autoridad de una persona académica.
+    """Squema de una persona con un cargo importante dentro de la UACM.
 
-    Cada persona académica puede tener múltiples autoridades, y cada
+    Cada persona académica puede tener múltiples cargos de autoridad, y cada
     autoridad pertenece a una única persona académica. La relación
     es de uno a muchos (``PersonaAcademica`` → ``Autoridad``)
     con borrado en cascada: al eliminar una persona académica,
@@ -27,13 +27,18 @@ class Autoridad(db.Model):
 
     Attributes:
         id_autoridad (int): Clave primaria.
-        id_persona_academica (int): FK a la persona académica.
-        id_plantel (str | None): FK al plantel.
-        tipo_autoridad (TipoAutoridad): Tipo de la autoridad.
-        fecha_ingreso (date): Fecha de ingreso a la autoridad.
-        fecha_egreso (date | None): Fecha de egreso de la autoridad.
-        persona_academica (PersonaAcademica): Persona académica propietaria.
-        plantel (Plantel): Plantel donde ejerce la autoridad.
+        id_persona_academica (int): FK que referencia la persona académica
+            asociada a la autoridad
+        id_plantel (str | None): FK que referencia el plantel en el cual la
+            autoridad tiene su cargo
+        tipo_autoridad (TipoAutoridad): El cargo particular de la autoridad
+        fecha_ingreso (date): Fecha en la que la autoridad inició a ejercer su
+            cargo
+        fecha_egreso (date | None): Fecha en la que la autoridad terminó de
+            ejercer su cargo
+
+        persona_academica (PersonaAcademica): Persona académica asociada
+        plantel (Plantel): Plantel donde ejerce la autoridad
 
     """
 
