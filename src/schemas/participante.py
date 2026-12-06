@@ -16,7 +16,7 @@ from src.inicializacion.extenciones import db
 class Participante(db.Model):
     """Schema que relaciona las personas con las actividades que participaron.
 
-    Lleva el registro de las personas a las que se les da constancia de 
+    Lleva el registro de las personas a las que se les da constancia de
     participación.
     Cada actividad académica puede tener múltiples participantes, y
     cada participante

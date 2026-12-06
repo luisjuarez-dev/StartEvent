@@ -49,7 +49,7 @@ class SubtipoDocumento(enum.Enum):
     NOTIFICACION_CALENDARIZACION = "Notificacion_Calendarizacion"
     CONFIRMACION_CALENDARIZACION = "Confirmacion_Calendarizacion"
     # TipoDocumento.DOCUMENTO_ACTIVIDAD
-    DOCUMENTACION="Documentacion"
+    DOCUMENTACION = "Documentacion"
     # CARTEL_PROMOCIONAL="Cartel_Promocional"
 
 

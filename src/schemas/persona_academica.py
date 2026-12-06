@@ -86,12 +86,8 @@ class PersonaAcademica(db.Model):
         String(255), nullable=True
     )
     estado_activo: Mapped[EstadoActivo | None]
-    contrasenia: Mapped[str | None] = mapped_column(
-        String(64), nullable=True
-    )
-    sal: Mapped[str | None] = mapped_column(
-        String(64), nullable=True
-    )
+    contrasenia: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    sal: Mapped[str | None] = mapped_column(String(64), nullable=True)
     es_administrador: Mapped[bool | None] = mapped_column(
         Boolean, nullable=True
     )
