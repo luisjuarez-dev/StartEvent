@@ -14,7 +14,7 @@ from src.inicializacion.extenciones import db
 
 
 class PalabraClaveActividad(db.Model):
-    """Modelo que representa una palabra clave asociada a una actividad.
+    """Schema de una palabra clave asociada a una actividad.
 
     Cada actividad académica puede tener múltiples palabras clave,
     y cada palabra clave pertenece a una única actividad. La
@@ -24,9 +24,10 @@ class PalabraClaveActividad(db.Model):
 
     Attributes:
         id_palabra_clave_actividad (int): Clave primaria.
-        id_actividad (int): FK a la actividad académica.
-        palabra_clave (str): Palabra clave asociada a la
-        actividad (máx. 30 caracteres).
+        id_actividad (int): FK de la actividad asociada
+        palabra_clave (str): Palabra clave sobre la temática de la actividad
+            (máx. 30 caracteres).
+
         actividad (Actividad): Actividad académica propietaria de
             la palabra clave.
 

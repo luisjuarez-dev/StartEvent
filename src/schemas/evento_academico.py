@@ -14,7 +14,7 @@ from src.inicializacion.extenciones import db
 
 
 class EventoAcademico(db.Model):
-    """Modelo que representa un evento académico.
+    """Schema de un evento académico.
 
     Cada evento académico puede tener múltiples temas,
     documentos, comités, actividades, requisiciones, colores
@@ -28,10 +28,11 @@ class EventoAcademico(db.Model):
         id_evento_academico (int): Clave primaria.
         nombre (str): Nombre del evento (máx. 200 caracteres).
         edicion (int): Número de edición del evento.
-        tematica (str | None): Temática del evento
-            (máx. 200 caracteres,opcional).
-        presentacion (str | None): Presentación o descripción
-            del evento (máx. 1000 caracteres, opcional).
+        tematica (str | None): Temática principal del evento
+            (máx. 200 caracteres).
+        presentacion (str | None): Presentación formal o una descripción breve
+            de lo que trata el evento del evento (máx. 1000 caracteres).
+
         temas_evento (list[TemaEvento]): Lista de temas asociados al evento.
         documentos_evento (list[DocumentoEvento]): Lista de
             documentos asociados al evento.
@@ -45,6 +46,8 @@ class EventoAcademico(db.Model):
             asociados al evento.
         fechas_plantel (list[FechaPlantel]): Lista de fechas
             de plantel asociadas al evento.
+        biografias_ponente (list[BiografiaPonente]): Lista de biografías
+            de los ponentes participantes en el evento.
 
     """
 

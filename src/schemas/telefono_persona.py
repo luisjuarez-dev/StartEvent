@@ -15,7 +15,7 @@ from src.inicializacion.extenciones import db
 
 
 class TelefonoPersona(db.Model):
-    """Modelo que representa un teléfono asociado a una persona académica.
+    """Schema de teléfonos de contacto con las personas académicas.
 
     Cada persona académica puede tener múltiples teléfonos, y cada teléfono
     pertenece a una única persona. La relación es de uno a muchos
@@ -24,10 +24,14 @@ class TelefonoPersona(db.Model):
 
     Attributes:
         id_telefono_persona (int): Clave primaria.
-        id_persona_academica (int): FK a la persona académica.
-        tipo_telefono (TipoTelefono): Clasificación del teléfono.
+        id_persona_academica (int): FK de la persona a la que pertenece el
+            teléfono
+        tipo_telefono (TipoTelefono): Distingue entre teléfonos personales y
+            no personales
         numero_telefono (str): Número telefónico (máx. 25 caracteres).
-        extension (str | None): Extensión, si aplica (máx. 10 caracteres).
+        extension (str | None): Extensión si el teléfono es empresarial o de
+            una oficina (máx. 10 caracteres).
+
         persona_academica (PersonaAcademica): Persona propietaria.
 
     """
