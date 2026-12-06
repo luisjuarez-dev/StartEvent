@@ -15,7 +15,7 @@ from src.inicializacion.extenciones import db
 
 
 class ComiteEvento(db.Model):
-    """Modelo que representa un comité asociado a un evento académico.
+    """Schema de un comité de organizadores de un plantel.
 
     Cada evento académico puede tener múltiples comités, y cada comité
     puede estar asociado a un único evento académico.
@@ -25,19 +25,17 @@ class ComiteEvento(db.Model):
 
     Attributes:
         id_comite_evento (int): Clave primaria.
-        id_plantel (str | None): Clave foránea que referencia al plantel
-            al que pertenece.
-        id_evento_academico (int): Clave foránea que referencia al
-            evento académico al que pertenece.
-        id_persona_academica (int): Clave foránea que referencia a
-            la persona académica al que pertenece.
-        acceso_organizador (AccesoOrganizador): Nivel de acceso del
-            comité al organizador.
-        plantel (Plantel): Relación con el plantel al que pertenece.
-        evento_academico (EventoAcademico): Relación con el evento académico
-            al que pertenece.
-        persona_academica (PersonaAcademica): Relación con la persona académica
-            al que pertenece.
+        id_plantel (str | None): FK del plantel al que pertenece el comité
+        id_evento_academico (int): FK de la edición del evento asociada al
+            comité
+        id_persona_academica (int): FK de la persona académica organizadora
+            perteneciente al comité de organizadores
+        acceso_organizador (AccesoOrganizador): Nivel de acceso al evento de la
+            persona
+
+        plantel (Plantel): Plantel al que pertenece el comité
+        evento_academico (EventoAcademico): Evento académico asociado al comité
+        persona_academica (PersonaAcademica): Persona académica del comité
 
     """
 

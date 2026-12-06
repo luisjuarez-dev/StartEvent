@@ -15,7 +15,7 @@ from src.inicializacion.extenciones import db
 
 
 class PersonaAcademica(db.Model):
-    """Modelo que representa a una persona académica.
+    """Schema de una persona académica relacionada con los eventos.
 
     Cada persona académica puede tener múltiples relaciones con otros modelos,
     como teléfonos, autoridades, comités de eventos, documentos de eventos,
@@ -26,39 +26,26 @@ class PersonaAcademica(db.Model):
 
     Attributes:
         id_persona_academica (int): Clave primaria.
-        nombres (str): Nombres de la persona (máx. 50 caracteres).
-        apellido_paterno (str): Apellido paterno (máx. 50 caracteres).
-        apellido_materno (str | None): Apellido materno
-            (máx. 50 caracteres, opcional).
-        correo_contacto (str | None): Correo de contacto
-            (máx. 255 caracteres, opcional).
-        estado_activo (EstadoActivo | None): Estado de actividad
-            de la persona académica (opcional).
-        contrasenia (str | None): Contraseña de la persona
-            académica (máx. 64 caracteres, opcional).
-        sal (str | None): Sal para la contraseña
-            (máx. 64 caracteres, opcional).
-        es_administrador (bool | None): Indica si la persona académica
-        es administrador (opcional).
-        cubiculo (str | None): Cubículo de la persona académica (máx.
-            10 caracteres, opcional).
-        ruta_foto_perfil (str): Ruta de la foto de perfil (máx.
-            200 caracteres, opcional).
-        semblanza (str | None): Semblanza de la persona académica (máx
-            1700 caracteres, opcional).
-        intereses (str | None): Intereses de la persona académica (máx.
-            250 caracteres, opcional).
-        institucion_procedencia (str | None): Institución de
-            procedencia de la persona académica
-            (máx. 200 caracteres, opcional).
-        tipo_institucion (TipoInstitucion | None): Tipo de institución
-            de la persona académica (opcional).
-        nivel_estudios (NivelEstudios | None): Nivel de estudios de
-            la persona académica (opcional).
-        discapacidad (str | None): Discapacidad de la persona académica
-            (máx. 200 caracteres, opcional).
-        ruta_foto_ponente (str | None): Ruta de la foto del ponente
-            (máx. 200 caracteres, opcional).
+        nombres (str): Nombre o nombres de la persona (máx. 50 caracteres).
+        apellido_paterno (str): Primer apellido de la persona (máx. 50
+            caracteres).
+        apellido_materno (str | None): Segundo apellido de la persona (máx. 50
+            caracteres).
+        correo_contacto (str | None): Correo para contactar a la persona.
+            Tambien para iniciar sesión (solo usuarios) (máx. 255 caracteres).
+        estado_activo (EstadoActivo | None): Describe el estado de actividad
+            de la persona académica
+        contrasenia (str | None): Resultado del hash de la contraseña de los
+            usuarios (máx. 64 caracteres).
+        sal (str | None): Sal para hashear la contraseña (máx. 64 caracteres)
+        es_administrador (bool | None): Indica si el usuario es administrador
+        cubiculo (str | None): Cubículo dentro del plantel de la UACM del
+            usuario
+        ruta_foto_perfil (str): Ruta del directorio donde se almacena la foto
+            de perfil del usuario (máx. 200 caracteres)
+        nivel_estudios (NivelEstudios | None): Nivel de estudios máximos de la
+            persona académica
+
         telefonos_persona (list[TelefonoPersona]): Lista de teléfonos
             asociados a la persona académica.
         autoridades (list[Autoridad]): Lista de autoridades asociadas
@@ -82,6 +69,8 @@ class PersonaAcademica(db.Model):
             de contraseña asociados a la persona académica.
         participantes (list[Participante]): Lista de participantes
             asociados a la persona académica.
+        biografias_ponente (list[BiografiaPonente]): Lista de biografías
+            de ponentes asociadas a la persona académica.
 
     """
 
@@ -99,10 +88,10 @@ class PersonaAcademica(db.Model):
     estado_activo: Mapped[EstadoActivo | None]
     contrasenia: Mapped[str | None] = mapped_column(
         String(64), nullable=True
-    )  # Verificar longitud
+    )
     sal: Mapped[str | None] = mapped_column(
         String(64), nullable=True
-    )  # Verificar longitud
+    )
     es_administrador: Mapped[bool | None] = mapped_column(
         Boolean, nullable=True
     )
