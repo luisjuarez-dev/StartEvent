@@ -1,9 +1,9 @@
-"""Modelo para representar códigos de contraseña.
+"""Schema para representar códigos de contraseña.
 
 Note:
-    Este modelo define la estructura de la tabla `codigo_contrasenia`
+    Este schema define la estructura de la tabla `codigo_contrasenia`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -16,7 +16,7 @@ from src.inicializacion.extenciones import db
 
 
 class CodigoContrasenia(db.Model):
-    """Modelo que representa un código de contraseña de una persona académica.
+    """Schema que representa un código de contraseña de una persona académica.
 
     Cada persona académica puede tener múltiples códigos de contraseña,
     y cada código

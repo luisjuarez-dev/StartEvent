@@ -1,9 +1,9 @@
-"""Modelo para representar fechas asociadas a un plantel.
+"""Schema para representar fechas asociadas a un plantel.
 
 Note:
-    Este modelo define la estructura de la tabla `fecha_plantel`
+    Este schema define la estructura de la tabla `fecha_plantel`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -16,7 +16,7 @@ from src.inicializacion.extenciones import db
 
 
 class FechaPlantel(db.Model):
-    """Modelo que representa una fecha asociada a un plantel.
+    """Schema que representa una fecha asociada a un plantel.
 
     Cada plantel puede tener múltiples fechas asociadas, y cada fecha
     asociada pertenece a un único plantel. La relación es de uno a
@@ -26,8 +26,9 @@ class FechaPlantel(db.Model):
 
     Attributes:
         id_fecha_plantel (int): Clave primaria.
-        id_plantel (str): FK al plantel.
-        id_evento_academico (int): FK al evento académico.
+        id_plantel (str): FK del plantel al que pertenece la fecha.
+        id_evento_academico (int): FK del evento académico al que
+            pertenece la fecha.
         fecha (date): Fecha asociada.
         plantel (Plantel): Plantel propietario.
         evento_academico (EventoAcademico): Evento académico propietario.
