@@ -1,9 +1,9 @@
-"""Modelo para representar horarios asociados a actividades académicas.
+"""Schema para representar horarios asociados a actividades académicas.
 
 Note:
-    Este modelo define la estructura de la tabla `horario_actividad`
+    Este schema define la estructura de la tabla `horario_actividad`
     en la base de datos, incluyendo sus columnas y relaciones con
-    otros modelos.
+    otros schemas.
 
 """
 
@@ -18,7 +18,7 @@ from src.inicializacion.extenciones import db
 # -----------------------NOTA-----------------------
 # Se movieron las ids al borrar tablas, verificar comportamiento
 class HorarioActividad(db.Model):
-    """Modelo que representa un horario asociado a una actividad académica.
+    """Schema que representa un horario asociado a una actividad académica.
 
     Cada actividad académica puede tener múltiples horarios, y cada horario
     pertenece a una única actividad. La relación es de uno a muchos

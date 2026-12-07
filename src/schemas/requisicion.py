@@ -1,9 +1,9 @@
-"""Modelo para representar requisiciones de materiales o servicios.
+"""Schema para representar requisiciones de materiales o servicios.
 
 Note:
-    Este modelo define la estructura de la tabla `requisicion`
+    Este schema define la estructura de la tabla `requisicion`
     en la base de datos, incluyendo sus columnas y relaciones con
-    otros modelos.
+    otros schemas.
 
 """
 
@@ -17,7 +17,7 @@ from src.inicializacion.extenciones import db
 
 
 class Requisicion(db.Model):
-    """Modelo que representa una requisición de materiales o servicios.
+    """Schema que representa una requisición de materiales o servicios.
 
     Cada evento académico puede tener múltiples requisiciones, y
     cada requisición pertenece a un único evento académico. La
@@ -27,8 +27,9 @@ class Requisicion(db.Model):
 
     Attributes:
         id_requisicion (int): Clave primaria.
-        id_evento_academico (int): FK al evento académico.
-        id_plantel (str): FK al plantel.
+        id_evento_academico (int): FK del evento academico asociado
+            a la requisicion.
+        id_plantel (str): FK del plantel asociado a la requisicion.
         numero_requisicion (str): Número de requisición (máx. 10 caracteres).
         partida (str): Partida presupuestal (máx. 10 caracteres).
         tipo_requisicion (TipoRequisicion): Clasificación de la requisición.

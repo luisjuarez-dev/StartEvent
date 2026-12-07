@@ -1,9 +1,9 @@
-"""Modelo que representa la actividad compartida entre académicos.
+"""Schema que representa la actividad compartida entre académicos.
 
 Note:
-    Este modelo define la estructura de la tabla `actividad_compartida`
+    Este schema define la estructura de la tabla `actividad_compartida`
     en la base de datos, incluyendo sus columnas y relaciones con
-    otros modelos.
+    otros schemas.
 
 """
 
@@ -14,13 +14,11 @@ from src.inicializacion.extenciones import db
 
 
 class ActividadCompartida(db.Model):
-    """Modelo que representa la actividad compartida entre académicos.
+    """Schema que representa la actividad compartida entre académicos.
 
-    Cada actividad compartida está asociada a una actividad específica,
-    y puede tener múltiples remitentes y destinatarios.
-    La relación es de uno a muchos (``Actividad`` → ``ActividadCompartida``)
-    con borrado en cascada: al eliminar una actividad, sus
-    actividades compartidas se eliminan automáticamente.
+    Registra la compartición de una actividad académica entre un
+    académico remitente y un académico destinatario, indicando el plantel
+    al que pertenece el destinatario.
 
     Attributes:
         id_actividad_compartida (int): Clave primaria.

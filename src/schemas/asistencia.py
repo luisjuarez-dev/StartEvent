@@ -1,9 +1,9 @@
-"""Modelo que representa la asistencia a una actividad académica.
+"""Schema que representa la asistencia a una actividad académica.
 
 Note:
-    Este modelo define la estructura de la tabla `asistencia`
+    Este schema define la estructura de la tabla `asistencia`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -16,7 +16,7 @@ from src.inicializacion.extenciones import db
 
 
 class Asistencia(db.Model):
-    """Modelo que representa la asistencia a una actividad.
+    """Schema que representa la asistencia a una actividad.
 
     Cada actividad puede tener múltiples asistencias, y cada asistencia
     pertenece a una única persona académica. La relación es de uno a muchos

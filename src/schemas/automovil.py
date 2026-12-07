@@ -1,9 +1,9 @@
-"""Modelo para representar un automóvil perteneciente a una persona académica.
+"""Schema para representar un automóvil perteneciente a una persona académica.
 
 Note:
-    Este modelo define la estructura de la tabla `automovil`
+    Este schema define la estructura de la tabla `automovil`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -14,7 +14,7 @@ from src.inicializacion.extenciones import db
 
 
 class Automovil(db.Model):
-    """Modelo que representa un automóvil asociado a una persona académica.
+    """Schema que representa un automóvil asociado a una persona académica.
 
     Cada persona académica puede tener un único automóvil, y cada automóvil
     pertenece a una única persona académica. La relación es de uno a muchos
@@ -23,7 +23,7 @@ class Automovil(db.Model):
 
     Attributes:
         id_automovil (int): Clave primaria.
-        id_persona_academica (int): FK a la persona académica.
+        id_persona_academica (int): FK a la persona académica asociada.
         placa (str): Placa del automóvil.
         modelo (str): Modelo del automóvil.
         anio (str): Año del automóvil.

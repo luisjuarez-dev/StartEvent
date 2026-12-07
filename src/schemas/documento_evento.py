@@ -1,9 +1,9 @@
-"""Modelo para representar documentos asociados.
+"""Schema para representar documentos asociados.
 
 Note:
-    Este modelo define la estructura de la tabla `documento_evento`
+    Este schema define la estructura de la tabla `documento_evento`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -17,13 +17,13 @@ from src.inicializacion.extenciones import db
 
 
 class DocumentoEvento(db.Model):
-    """Modelo que representa un documento asociado a un evento académico.
+    """Schema que representa un documento asociado a un evento académico.
 
     Cada evento académico puede tener múltiples documentos asociados,
-    y cada documento puede estar asociado a un único evento académico.
-    La relación es de uno a muchos (``EventoAcademico``→
-    ``DocumentoEvento``) con borrado en cascada: al eliminar
-    un evento, sus documentos se eliminan automáticamente.
+    clasifica los documentos asociados a eventos académicos,
+    vinculándolos con el evento, plantel, persona académica y actividad
+    correspondiente, e incluyendo su tipo, subtipo, vigencia y ruta de
+    almacenamiento del archivo.
 
     Attributes:
         id_documento_evento (int): Clave primaria.

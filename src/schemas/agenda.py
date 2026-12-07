@@ -1,9 +1,9 @@
-"""Modelo que representa la agenda de actividades académicas.
+"""Schema que representa la agenda de actividades académicas.
 
 Note:
-    Este modelo define la estructura de la tabla `agenda`
+    Este schema define la estructura de la tabla `agenda`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -14,7 +14,7 @@ from src.inicializacion.extenciones import db
 
 
 class Agenda(db.Model):
-    """Modelo que representa la agenda de actividades académicas.
+    """Schema que representa la agenda de actividades académicas.
 
     Cada agenda está asociada a un plantel y a una actividad específica.
     La relación es de uno a muchos (``Plantel`` → ``Agenda`` y
@@ -24,7 +24,7 @@ class Agenda(db.Model):
 
     Attributes:
         id_agenda (int): Clave primaria.
-        id_plantel (str): FK al plantel.
+        id_plantel (str): FK del plantel al que pertenece la agenda.
         id_actividad (int): FK a la actividad.
         plantel (Plantel): Plantel propietario de la agenda.
         actividad (Actividad): Actividad asociada a la agenda.

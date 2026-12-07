@@ -1,8 +1,8 @@
-"""Modelo para representar la biografía de un ponente.
+"""Schema para representar la biografía de un ponente.
 
 Note:
-    Este modelo define la estructura de la tabla `biografia_ponente` en la
-    base de datos, incluyendo sus columnas y relaciones con otros modelos.
+    Este schema define la estructura de la tabla `biografia_ponente` en la
+    base de datos, incluyendo sus columnas y relaciones con otros schemas.
 
 """
 
@@ -14,7 +14,7 @@ from src.inicializacion.extenciones import db
 
 
 class BiografiaPonente(db.Model):
-    """Modelo que representa la biografía de un ponente.
+    """Schema que representa la biografía de un ponente.
 
     Cada biografía está asociada a una persona académica y a un evento
     de ponente. Almacena información como la semblanza, intereses,

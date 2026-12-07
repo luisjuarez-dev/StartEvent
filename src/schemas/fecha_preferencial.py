@@ -1,9 +1,9 @@
-"""Modelo para representar fechas preferenciales.
+"""Schema para representar fechas preferenciales.
 
 Note:
-    Este modelo define la estructura de la tabla `fecha_preferencial`
+    Este schema define la estructura de la tabla `fecha_preferencial`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -16,17 +16,18 @@ from src.inicializacion.extenciones import db
 
 
 class FechaPreferencial(db.Model):
-    """Modelo que representa una fecha preferencial asociada a una actividad.
+    """Schema que representa una fecha preferencial asociada a una actividad.
 
-    Cada actividad puede tener múltiples fechas preferenciales, y cada fecha
-    preferencial pertenece a una única actividad. La relación es de uno a
-    muchos(``Actividad`` → ``FechaPreferencial``) con borrado en cascada:
+    Cada actividad puede tener múltiples fechas preferenciales en las cuales
+    esta puede ser presentada, y cada fecha preferencial pertenece a una
+    única actividad. La relación es de uno a muchos
+    (``Actividad`` → ``FechaPreferencial``) con borrado en cascada:
     al eliminar una actividad, sus fechas preferenciales se
     eliminan automáticamente.
 
     Attributes:
         id_fecha_preferencial (int): Clave primaria.
-        id_actividad (int): FK a la actividad académica.
+        id_actividad (int):FK de la actividad asociada a la fecha preferencial.
         fecha (date): Fecha preferencial.
         actividad (Actividad): Actividad propietaria.
 

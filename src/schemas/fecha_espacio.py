@@ -1,9 +1,9 @@
-"""Modelo para representar fechas asociadas a un espacio.
+"""Schema para representar fechas asociadas a un espacio.
 
 Note:
-    Este modelo define la estructura de la tabla `fecha_espacio`
+    Este schema define la estructura de la tabla `fecha_espacio`
     en la base de datos, incluyendo sus columnas y relaciones
-    con otros modelos.
+    con otros schemas.
 
 """
 
@@ -16,7 +16,7 @@ from src.inicializacion.extenciones import db
 
 
 class FechaEspacio(db.Model):
-    """Modelo que representa una fecha asociada a un espacio.
+    """Schema que representa una fecha asociada a un espacio.
 
     Cada espacio puede tener múltiples fechas asociadas, y cada fecha
     asociada pertenece a un único espacio. La relación es de uno a
@@ -26,7 +26,7 @@ class FechaEspacio(db.Model):
 
     Attributes:
         id_fecha_espacio (int): Clave primaria.
-        id_espacio (int): FK al espacio.
+        id_espacio (int): FK del espacio asociado a las fechas disponibles.
         fecha (date): Fecha asociada.
         espacio (Espacio): Espacio propietario.
 
