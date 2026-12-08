@@ -6,6 +6,7 @@ Define las clases de configuración para desarrollo, producción y testing
 import os
 from datetime import timedelta
 from pathlib import Path
+from sqlalchemy.pool import StaticPool
 
 from dotenv import load_dotenv
 
@@ -77,12 +78,18 @@ class ProductionConfig(Config):
     SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI_PRODUCCION")
 
 
+
 class TestingConfig(Config):
     """Clase de configuración para el entorno de pruebas.
 
     Attributes:
         DEBUG (bool): desactiva el modo debug de Flask.
-        JWT_COOKIE_SECURE (bool): activa las cookies seguras por HTTP
+        JWT_COOKIE_SECURE (bool): desactiva las cookies seguras por HTTP.
+        TESTING (bool): activa el modo testing de Flask.
+        SQLALCHEMY_DATABASE_URI (str): base de datos SQLite en memoria.
+        SQLALCHEMY_TRACK_MODIFICATIONS (bool): silencia warnings de SQLAlchemy.
+        SQLALCHEMY_ENGINE_OPTIONS (dict): pool estático para que :memory:
+            comparta la misma conexión entre hilos.
 
     """
 
@@ -90,3 +97,8 @@ class TestingConfig(Config):
     JWT_COOKIE_SECURE = False
     TESTING = True
     SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI_PRUEBA")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "poolclass": StaticPool,
+        "connect_args": {"check_same_thread": False},
+    }
