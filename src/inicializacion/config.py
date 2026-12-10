@@ -6,7 +6,6 @@ Define las clases de configuración para desarrollo, producción y testing
 import os
 from datetime import timedelta
 from pathlib import Path
-from sqlalchemy.pool import StaticPool
 
 from dotenv import load_dotenv
 
@@ -78,7 +77,6 @@ class ProductionConfig(Config):
     SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI_PRODUCCION")
 
 
-
 class TestingConfig(Config):
     """Clase de configuración para el entorno de pruebas.
 
@@ -98,7 +96,3 @@ class TestingConfig(Config):
     TESTING = True
     SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI_PRUEBA")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SQLALCHEMY_ENGINE_OPTIONS = {
-        "poolclass": StaticPool,
-        "connect_args": {"check_same_thread": False},
-    }

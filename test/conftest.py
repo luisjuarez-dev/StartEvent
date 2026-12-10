@@ -1,42 +1,75 @@
 """Fixtures para las pruebas de integración."""
 
 import os
-from pathlib import Path
+from typing import Generator
 
 import pytest
 from flask import Flask
 from flask.testing import FlaskClient
-from sqlalchemy import text
+from sqlalchemy.orm import scoped_session, sessionmaker
+from werkzeug.test import TestResponse
 
 from src import crear_app
 from src.inicializacion.extenciones import db
 
 # Forzar el entorno de pruebas ANTES de crear la app.
 os.environ["FLASK_ENV"] = "Testing"
-CAMBIAR_SI_DEBUG=False
+
 
 @pytest.fixture
-def app() -> Flask:
+def app() -> Generator[Flask]:
     """Crea una instancia de la aplicación Flask para pruebas."""
     app = crear_app()
     with app.app_context():
-        archivo = Path.open(
-            app.config["DIRECTORIO_BACKUP"] / "backup_prueba.sql",
-            "r",
-            encoding="utf-8",
-        )
-        sql = archivo.read()
-        raw_conn = db.engine.raw_connection()
-        try:
-            raw_conn.executescript(sql)
-            raw_conn.commit()
-        finally:
-            raw_conn.close()
         yield app
-
 
 
 @pytest.fixture
 def client(app: Flask) -> FlaskClient:
     """Crea un cliente de prueba para la aplicación Flask."""
+    #
     return app.test_client()
+
+
+@pytest.fixture
+def db_session() -> Generator:
+    """Sustituye la sesión de SQLAlchemy por otra diferente para pruebas."""
+    connection = db.engine.connect()
+    transaction = connection.begin()
+
+    session_factory = sessionmaker(bind=connection)
+    session = scoped_session(session_factory)
+
+    original_session = db.session
+    db.session = session  # pyright: ignore[reportAttributeAccessIssue]
+
+    yield db.session
+
+    db.session.remove()
+    transaction.rollback()
+    connection.close()
+    db.session = original_session
+
+
+def _login(client: FlaskClient, correo: str, password: str) -> TestResponse:
+    """Hace login y devuelve la response (falla el test si no es 200."""
+    return client.post(
+        "/startevent/autenticacion/login",
+        data={"correo": correo, "password": password},
+    )
+
+
+@pytest.fixture
+def admin_client(client: FlaskClient) -> FlaskClient:
+    """Cliente ya autenticado como administrador."""
+    resp = _login(client, "a@g", "123")
+    assert resp.status_code == 200, resp.get_data(as_text=True)
+    return client
+
+
+@pytest.fixture
+def organizador_client(client: FlaskClient) -> FlaskClient:
+    """Cliente ya autenticado como organizador."""
+    resp = _login(client, "adolfo.escalona@uacm.edu.mx", "123")
+    assert resp.status_code == 200, resp.get_data(as_text=True)
+    return client

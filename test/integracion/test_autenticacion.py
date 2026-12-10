@@ -1,15 +1,12 @@
 """Pruebas de integración para autenticación y acceso a eventos."""
 
-import hashlib
-
-from src.enums import EstadoActivo
-from src.inicializacion.extenciones import db
-from src.schemas.persona_academica import PersonaAcademica
+from flask.testing import FlaskClient
 
 
-def test_login_exitoso_setea_cookies_y_hx_redirect(client, app):
+def test_login_exitoso_setea_cookies_y_hx_redirect(
+    client: FlaskClient,
+) -> None:
     """Login válido responde 200, setea cookies JWT y Hx-Redirect."""
-
     response = client.post(
         "/startevent/autenticacion/login",
         data={"correo": "alejandra.andrade@uacm.edu.mx", "password": "123"},
@@ -24,9 +21,10 @@ def test_login_exitoso_setea_cookies_y_hx_redirect(client, app):
     assert any("refresh_token_cookie" in c for c in set_cookies)
 
 
-def test_login_credenciales_invalidas_muestra_error(client, app):
+def test_login_credenciales_invalidas_muestra_error(
+    client: FlaskClient,
+) -> None:
     """Login con password incorrecta devuelve HTML de notificación de error."""
-
     response = client.post(
         "/startevent/autenticacion/login",
         data={"correo": "alejandra.andrade@uacm.edu.mx", "password": "1234"},
@@ -36,21 +34,39 @@ def test_login_credenciales_invalidas_muestra_error(client, app):
     assert "Correo o contraseña inválidos" in response.get_data(as_text=True)
 
 
-def test_eventos_sin_login_rechaza(client):
+def test_eventos_sin_login_rechaza(client: FlaskClient) -> None:
     """GET /startevent/eventos/ sin cookies JWT responde 401."""
     response = client.get("/startevent/eventos/")
     assert response.status_code == 401
 
 
-def test_flujo_login_y_acceso_a_eventos(client, app):
+def test_flujo_login_y_acceso_a_eventos(client: FlaskClient) -> None:
     """Tras login válido, el client autenticado accede a /eventos/."""
-
     login_response = client.post(
         "/startevent/autenticacion/login",
         data={"correo": "alejandra.andrade@uacm.edu.mx", "password": "123"},
     )
-    assert login_response.status_code == 200
 
+    assert login_response.status_code == 200
     eventos_response = client.get("/startevent/eventos/")
     assert eventos_response.status_code == 200
     assert eventos_response.content_type.startswith("text/html")
+
+
+""" Ejemplo de como hacer una insercion a la BD de prueba.
+def test_insert_tema(app, db_session):
+    tema_evento = TemaEvento()
+    tema_evento.id_evento_academico = 1
+    tema_evento.tema = "Tema de prueba"
+    db.session.add(tema_evento)
+    db.session.commit()
+"""
+
+"""
+def test_admin_ve_eventos(admin_client):
+    r = admin_client.get("/startevent/eventos/")
+    assert r.status_code == 200
+    assert r.content_type.startswith("text/html")
+    # y aquí compruebas que aparece el botón/form de "crear evento"
+    assert b'<p class="font-bold text-gray-800">Nuevo evento</p>' in r.data
+"""
