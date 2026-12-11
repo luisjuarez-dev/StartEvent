@@ -1,10 +1,27 @@
 name: Prueba Github Actions
-on: pull_request
+on: 
+  push: 
+    branches: [desarrollo]
 env:
   FLASK_ENV: Testing
 jobs:
   EjecutarTest:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
+        ports:
+          - 5432:5432
+        # Espera a que Postgres esté listo antes de comenzar con los pasos
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
@@ -17,9 +34,29 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip' # Pone las dependencias en caché para ejecuciones posteriores más rápidas
-
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+      
+      - name: ls antes de descargar
+        run: ls
+      - name: pwd antes de descargar
+        run: pwd
+
+      - name: Descargar script SQL en PostgreSQL por medio de SCP
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD_SSH }}
+          port: ${{ secrets.PORT }}
+          source: "/home/superadmin/StartEvent/Backups/backup_prueba.sql"
+          target: ./StartEvent/Backups/backup_prueba.sql
+     
+      - name: ls despues de descargar
+        run: ls
+
+      - name: Cargar los datos de pruebas
+        run: flask crear_base_prueba
       
       - name: Crear archivo .env en directorio específico
         run: |
