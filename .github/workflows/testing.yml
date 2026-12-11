@@ -37,11 +37,10 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
       
-      - name: ls antes de descargar
-        run: ls
       - name: pwd antes de descargar
         run: pwd
 
+      - uses: actions/checkout@v4
       - name: Descargar script SQL en PostgreSQL por medio de SCP
         uses: appleboy/scp-action@v1
         with:
@@ -50,10 +49,7 @@ jobs:
           password: ${{ secrets.PASSWORD_SSH }}
           port: ${{ secrets.PORT }}
           source: "/home/superadmin/StartEvent/Backups/backup_prueba.sql"
-          target: ./StartEvent/Backups/backup_prueba.sql
-     
-      - name: ls despues de descargar
-        run: ls
+          target: ./Backups/backup_prueba.sql
 
       - name: Cargar los datos de pruebas
         run: flask crear_base_prueba
