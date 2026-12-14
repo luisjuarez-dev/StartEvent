@@ -1,9 +1,6 @@
 """Pruebas de integración para autenticación y acceso a eventos."""
 
 from flask.testing import FlaskClient
-from sqlalchemy import text
-
-from src.inicializacion.extenciones import db
 
 
 def test_login_exitoso_setea_cookies_y_hx_redirect(
@@ -14,10 +11,6 @@ def test_login_exitoso_setea_cookies_y_hx_redirect(
         "/startevent/autenticacion/login",
         data={"correo": "alejandra.andrade@uacm.edu.mx", "password": "123"},
     )
-    print("Status:", response.status_code)
-    print("Headers:", dict(response.headers))
-    print("Hx-Redirect:", repr(response.headers.get("Hx-Redirect")))
-    print("Body:", response.get_data(as_text=True)[:500])
     assert response.status_code == 200
     assert response.headers["Hx-Redirect"] == "/startevent/eventos/"
 

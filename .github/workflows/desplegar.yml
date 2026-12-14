@@ -10,10 +10,10 @@ jobs:
       - name: Execute remote SSH commands using password
         uses: appleboy/ssh-action@v1
         with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
+          host: ${{ secrets.HOST_SSH }}
+          username: ${{ secrets.USERNAME_SSH }}
           password: ${{ secrets.PASSWORD_SSH }}
-          port: ${{ secrets.PORT }}
+          port: ${{ secrets.PORT_SSH }}
           script: |
             cd StartEvent
             git pull
