@@ -37,9 +37,6 @@ jobs:
           cache: 'pip' # Pone las dependencias en caché para ejecuciones posteriores más rápidas
       - name: Instalar dependencias
         run: pip install -r requirements.txt
-      
-      - name: pwd antes de descargar
-        run: pwd
 
       - name: Descargar script SQL en PostgreSQL por medio de SCP
         env:

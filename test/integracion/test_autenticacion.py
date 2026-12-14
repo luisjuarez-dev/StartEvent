@@ -10,13 +10,14 @@ def test_login_exitoso_setea_cookies_y_hx_redirect(
     client: FlaskClient,
 ) -> None:
     """Login válido responde 200, setea cookies JWT y Hx-Redirect."""
-    res = db.session.execute(text("Select * FROM persona_academica;"))
-    print(res.all())
     response = client.post(
         "/startevent/autenticacion/login",
         data={"correo": "alejandra.andrade@uacm.edu.mx", "password": "123"},
     )
-
+    print("Status:", response.status_code)
+    print("Headers:", dict(response.headers))
+    print("Hx-Redirect:", repr(response.headers.get("Hx-Redirect")))
+    print("Body:", response.get_data(as_text=True)[:500])
     assert response.status_code == 200
     assert response.headers["Hx-Redirect"] == "/startevent/eventos/"
 
