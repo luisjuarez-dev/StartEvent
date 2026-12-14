@@ -44,16 +44,16 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y sshpass
           mkdir -p ./Backups
-          sshpass -e scp -P "${{ secrets.PORT }}" -o StrictHostKeyChecking=no \
-            "${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/${{ secrets.USERNAME }}/StartEvent/Backups/backup_prueba.sql" \
+          sshpass -e scp -P "${{ secrets.PORT_SSH }}" -o StrictHostKeyChecking=no \
+            "${{ secrets.USERNAME_SSH }}@${{ secrets.HOST_SSH }}:/home/${{ secrets.USERNAME_SSH }}/StartEvent/Backups/backup_prueba.sql" \
             ./Backups/backup_prueba.sql
       
       - name: Crear archivo .env en directorio específico
         run: |
           cat <<EOF > .env
-          SQLALCHEMY_DATABASE_URI_PRUEBA=${{ secrets.SQLALCHEMY_DATABASE_URI_PRUEBA }}
-          JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}
-          PIMIENTA=${{ secrets.PIMIENTA_PRUEBA }}
+          SQLALCHEMY_DATABASE_URI_PRUEBA=${{ secrets.SQLALCHEMY_DATABASE_URI_PRUEBA_ENV }}
+          JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY_ENV }}
+          PIMIENTA=${{ secrets.PIMIENTA_ENV }}
           EOF
       
       - name: Cargar los datos de pruebas
