@@ -25,9 +25,9 @@ jobs:
       - name: Crear archivo .env en directorio específico
         run: |
           cat <<EOF > .env
-          SQLALCHEMY_DATABASE_URI_PRUEBA=${{ secrets.SQLALCHEMY_DATABASE_URI_PRUEBA }}
-          JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}
-          PIMIENTA=${{ secrets.PIMIENTA_PRUEBA }}
+          SQLALCHEMY_DATABASE_URI_PRUEBA=${{ secrets.SQLALCHEMY_DATABASE_URI_PRUEBA_ENV }}
+          JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY_ENV }}
+          PIMIENTA=${{ secrets.PIMIENTA_ENV }}
           EOF
       
       - name: Revision completa
