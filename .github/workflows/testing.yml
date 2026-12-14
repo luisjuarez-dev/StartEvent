@@ -49,8 +49,6 @@ jobs:
           sshpass -e scp -P "${{ secrets.PORT }}" -o StrictHostKeyChecking=no \
             "${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/${{ secrets.USERNAME }}/StartEvent/Backups/backup_prueba.sql" \
             ./Backups/backup_prueba.sql
-      - name: Cargar los datos de pruebas
-        run: flask crear_base_prueba
       
       - name: Crear archivo .env en directorio específico
         run: |
@@ -60,5 +58,8 @@ jobs:
           PIMIENTA=${{ secrets.PIMIENTA_PRUEBA }}
           EOF
       
+      - name: Cargar los datos de pruebas
+        run: flask crear_base_prueba
+
       - name: Ejecutar pruebas
         run: pytest -v
