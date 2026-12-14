@@ -1,12 +1,17 @@
 """Pruebas de integración para autenticación y acceso a eventos."""
 
 from flask.testing import FlaskClient
+from sqlalchemy import text
+
+from src.inicializacion.extenciones import db
 
 
 def test_login_exitoso_setea_cookies_y_hx_redirect(
     client: FlaskClient,
 ) -> None:
     """Login válido responde 200, setea cookies JWT y Hx-Redirect."""
+    res = db.session.execute(text("Select * FROM persona_academica;"))
+    print(res.all())
     response = client.post(
         "/startevent/autenticacion/login",
         data={"correo": "alejandra.andrade@uacm.edu.mx", "password": "123"},
