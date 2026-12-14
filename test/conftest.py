@@ -17,7 +17,7 @@ os.environ["FLASK_ENV"] = "Testing"
 
 
 @pytest.fixture
-def app() -> Generator[Flask]:
+def app() -> Generator:
     """Crea una instancia de la aplicación Flask para pruebas."""
     app = crear_app()
     with app.app_context():
