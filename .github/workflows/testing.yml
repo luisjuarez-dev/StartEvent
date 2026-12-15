@@ -1,4 +1,4 @@
-name: Ejecución Tests
+name: Testing
 run-name: Ejecución Tests ${{ github.sha }}
 on: 
   push: 
