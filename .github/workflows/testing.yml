@@ -1,7 +1,7 @@
-name: Testing
+name: Ejecución Tests
 run-name: Ejecución Tests ${{ github.sha }}
 on: 
-  push: 
+  pull_request:
     branches: [desarrollo]
 env:
   FLASK_ENV: Testing

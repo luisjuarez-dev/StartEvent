@@ -1,11 +1,26 @@
-name: Revision de Codigo
-run-name: ${{ github.sha }} Revisión de Código 
+name: Revisión de Codigo
+run-name: Revisión de Código ${{ github.sha }} 
 on: push
 env:
   FLASK_ENV: Testing
 jobs:
   RevisarCodigo:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
+        ports:
+          - 5432:5432
+        # Espera a que Postgres esté listo antes de comenzar con los pasos
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
