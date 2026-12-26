@@ -96,3 +96,4 @@ class TestingConfig(Config):
     TESTING = True
     SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI_PRUEBA")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SERVER_NAME="localhost:5000"
