@@ -60,16 +60,18 @@ def _login(client: FlaskClient, correo: str, password: str) -> TestResponse:
 
 
 @pytest.fixture
-def admin_client(client: FlaskClient) -> FlaskClient:
+def admin_client(app: Flask) -> FlaskClient:
     """Cliente ya autenticado como administrador."""
+    client = app.test_client()
     resp = _login(client, "a@g", "123")
     assert resp.status_code == 200, resp.get_data(as_text=True)
     return client
 
 
 @pytest.fixture
-def organizador_client(client: FlaskClient) -> FlaskClient:
+def organizador_client(app: Flask) -> FlaskClient:
     """Cliente ya autenticado como organizador."""
+    client = app.test_client()
     resp = _login(client, "adolfo.escalona@uacm.edu.mx", "123")
     assert resp.status_code == 200, resp.get_data(as_text=True)
     return client
